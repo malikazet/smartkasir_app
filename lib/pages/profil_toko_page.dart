@@ -52,7 +52,7 @@ class _ProfilTokoPageState extends State<ProfilTokoPage> {
 
   // Menghitung jumlah pelanggan dari database SQLite
   Future<void> _muatJumlahPelanggan() async {
-    final jumlah = await DatabaseHelper.instance.countPelanggan();
+    final jumlah = await DatabaseHelper.instance.getJumlahPelanggan();
 
     if (!mounted) return;
 
