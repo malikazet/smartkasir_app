@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/database_helper.dart';
 import '../helpers/pdf_helper.dart';
+import '../helpers/thermal_receipt_helper.dart';
 import '../models/produk.dart';
 import '../models/pelanggan.dart';
 import '../models/cart_item.dart';
@@ -957,6 +958,27 @@ class _TransaksiPosPageState extends State<TransaksiPosPage> {
             ),
           ),
           actions: [
+            OutlinedButton.icon(
+              icon: const Icon(Icons.receipt_long),
+              label: const Text('Struk Thermal 58mm'),
+              onPressed: () async {
+                try {
+                  await ThermalReceiptHelper.showThermalPreviewDialog(
+                    ctx,
+                    transaksi: trx,
+                    details: details,
+                  );
+                } catch (e) {
+                  if (!ctx.mounted) return;
+                  ScaffoldMessenger.of(ctx).showSnackBar(
+                    SnackBar(
+                      content: Text('Gagal membuka struk thermal: $e'),
+                      backgroundColor: Colors.red,
+                    ),
+                  );
+                }
+              },
+            ),
             OutlinedButton.icon(
               icon: const Icon(Icons.print_outlined),
               label: const Text('Cetak Struk PDF'),

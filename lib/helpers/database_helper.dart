@@ -589,4 +589,32 @@ created_at)
         0;
     return count;
   }
+
+  // MINGGU 15: Analitik Top Produk Terlaris
+  Future<List<Map<String, dynamic>>> getTopProdukTerlaris({
+    int limit = 5,
+  }) async {
+    final db = await instance.database;
+
+    final result = await db.rawQuery(
+      '''
+      SELECT
+        id_produk,
+        nama_produk,
+        COALESCE(SUM(jumlah_qty), 0) AS total_qty,
+        COALESCE(SUM(subtotal), 0) AS total_omzet
+      FROM detail_transaksi
+WHERE id_transaksi IN (
+  SELECT id FROM transaksi
+  WHERE DATE(tanggal_transaksi) = DATE('now', 'localtime')
+)
+      GROUP BY id_produk, nama_produk
+      ORDER BY total_qty DESC, total_omzet DESC
+      LIMIT ?
+    ''',
+      [limit],
+    );
+
+    return result;
+  }
 }
